@@ -1,0 +1,83 @@
+{
+  "name": "remarkable-rm",
+  "version": "1.0.0",
+  "description": "Parse and render reMarkable tablet .rm files to SVG",
+  "license": "MIT",
+  "author": "Maxim Keep",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Maxim-Keep/remarkable-rm.git"
+  },
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    }
+  },
+  "files": [
+    "dist",
+    "fonts"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:visual": "vitest run --project visual",
+    "test:visual:update": "vitest run --project visual --update",
+    "lint": "eslint src test",
+    "lint:fix": "eslint src test --fix",
+    "format": "prettier --write 'src/**/*.ts' 'test/**/*.ts'",
+    "format:check": "prettier --check 'src/**/*.ts' 'test/**/*.ts'",
+    "typecheck": "tsc --noEmit",
+    "ci": "npm run lint && npm run format:check && npm run typecheck && npm run test && npm run build",
+    "size": "npm run build && gzip -k dist/index.global.js && ls -lh dist/index.global.js dist/index.global.js.gz && rm dist/index.global.js.gz"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.0.0",
+    "@resvg/resvg-js": "^2.0.0",
+    "@types/node": "^25.6.0",
+    "eslint": "^9.0.0",
+    "pixelmatch": "^6.0.0",
+    "pngjs": "^7.0.0",
+    "prettier": "^3.0.0",
+    "sharp": "^0.34.5",
+    "tsup": "^8.0.0",
+    "typescript": "^5.7.0",
+    "typescript-eslint": "^8.0.0",
+    "vitest": "^3.0.0"
+  },
+  "peerDependencies": {
+    "@resvg/resvg-js": ">=2.0.0",
+    "sharp": ">=0.33.0"
+  },
+  "peerDependenciesMeta": {
+    "@resvg/resvg-js": {
+      "optional": true
+    },
+    "sharp": {
+      "optional": true
+    }
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "remarkable",
+    "remarkable-tablet",
+    "rm",
+    "svg",
+    "parser",
+    "renderer",
+    "handwriting"
+  ]
+}
